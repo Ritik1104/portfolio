@@ -1,326 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ritik's Portfolio</title>
-    <link rel = "stylesheet" href="style.css">
-    <link rel = "stylesheet" href="mediaqueries.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritik Singh | Backend developer</title>
+  <meta name="description" content="Ritik Singh is a backend developer who builds Java and Spring Boot services, REST APIs and databases. He started in electronics and communication engineering.">
+  <meta name="theme-color" content="#0d3b2b">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ritik Singh | Backend developer">
+  <meta property="og:description" content="Java and Spring Boot services, REST APIs and databases. Projects, background and contact details.">
+  <!-- When your own domain is live, add: <meta property="og:url" content="https://yourdomain.com/"> and an og:image with a full https:// address. -->
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    /* Set the theme before first paint so there is no flash. */
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ritik Singh",
+    "jobTitle": "Backend developer",
+    "sameAs": [
+      "https://github.com/Ritik1104",
+      "https://www.linkedin.com/in/ritik-singh-8750581b8/"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <nav id = "desktop-nav">
-         <div class = "logo">Ritik Singh</div>    
-         <div>
-            <ul class ="nav-links">
-                <li> <a href = "#about">About</a></li> 
-                <li> <a href = "#experience">Experience</a></li> 
-                <li> <a href = "#projects">Projects</a></li> 
-                <li> <a href = "#contact">Contacts</a></li> 
-            </ul>
-         </div>
-    </nav>
-    <nav id ="hamburger-nav">
-        <div class = "logo">Ritik Singh</div> 
-        <div class="hamburger-menu">
-            <div class ="hamburger-icon" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class = "menu-links">
-                <li> <a href = "#about" onclick="toggleMenu()">About</a></li> 
-                <li> <a href = "#experience" onclick="toggleMenu()">Experience</a></li> 
-                <li> <a href = "#projects" onclick="toggleMenu()">Projects</a></li> 
-                <li> <a href = "#contact" onclick="toggleMenu()">Contacts</a></li> 
-           </div>
-        </div>
-    </nav>
-     <section id ="profile">
-        <div class= "section_pic-container">
-            <img src="./assets/profile-pic.png" alt="Ritik Singh profile picture">
-        </div>
-        <div class="section_text">
-            <p class="section_textp1">Hello, I'm</p>
-            <h1 class="title">Ritik Singh</h1>
-            <p class="section_textp2">Backend Developer</p>
-            <div class="btn-container">
-                <button class="btn btn-color-2" onclick="window.open('./assets/resume-example.pdf')">
-                    Download My CV.
-                </button>
-                <button class="btn btn-color-1" onclick="location.href='./#contact' ">
-                    Contact Info.
-                </button>
-            </div>
-            <div id="socials-container">
-                <img 
-                   src="./assets/linkedin.png" 
-                   alt="My LinkedIn" class="icon" 
-                   onclick="location.href='https://www.linkedin.com/in/ritik-singh-8750581b8/' "/>
-                <img 
-                   src="./assets/github.png" 
-                   alt="My Github" class="icon" 
-                   onclick="location.href='https://github.com/Ritik1104' "/>
-            </div>
-        </div>
-     </section>
-     <section id ="about">
-        <p class = "section_textp1">Get to know more.</p>
-        <h1 class="title">About Me</h1>
-        <div class="section-container">
-            <div class="section_pic-container">
-                <img src="./assets/about-pic.png" 
-                     alt="Profile Picture"
-                     class="about-pic"
-                 />    
-            </div>
-            <div class="about-details-container">
-                <div class="about-containers">
-                    <div class="details-container">
-                        <img src="./assets/experience.png"      
-                             alt="experience icon"
-                             class="icon"
-                        />
-                        <h3>Experience</h3>
-                        <p>1 years<br>Backend Development</p>
-                    </div>
-                    <div class="details-container">
-                        <img src="./assets/education.png"      
-                             alt="education icon"
-                             class="icon"
-                        />
-                        <h3>EDucation</h3>
-                        <p>B.tech in <br>Electronics and communications Engineering</p>
-                    </div>
-                </div>
-                    <div class="text-container">
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus sint quisquam impedit sed magni maiores eum culpa perferendis dolorem, repellendus praesentium mollitia soluta nisi ut facere! Architecto cumque officiis perferendis.
+  <a class="skip" href="#work">Skip to content</a>
 
-                        </p>
-    
-                </div>
-            </div>
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Ritik Singh, back to top">RS</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to light theme">
+      <svg class="theme__moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      <svg class="theme__sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero__grid">
+        <h1 class="hero__name" id="name"><span>Ritik</span> <span>Singh</span></h1>
+        <figure class="portrait framed">
+          <img src="assets/img/ritik-hero.webp" width="680" height="841" fetchpriority="high"
+               alt="Ritik smiling in a wooden boat on a hill-lined lake, wearing an orange life jacket and sunglasses.">
+        </figure>
+      </div>
+
+      <svg class="wave" id="wave" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0.0 80.0L2.0 75.8L4.0 71.6L6.0 67.5L8.0 63.6L10.0 59.8L12.0 56.2L14.0 52.8L16.0 49.6L18.0 46.7L20.0 44.0L22.0 41.5L24.0 39.3L26.0 37.2L28.0 35.4L30.0 33.7L32.0 32.2L34.0 30.9L36.0 29.7L38.0 28.7L40.0 27.8L42.0 26.9L44.0 26.2L46.0 25.6L48.0 25.0L50.0 24.5L52.0 24.0L54.0 23.7L56.0 23.3L58.0 23.0L60.0 22.8L62.0 22.6L64.0 22.4L66.0 22.3L68.0 22.2L70.0 22.1L72.0 22.0L74.0 22.0L76.0 22.0L78.0 22.0L80.0 22.1L82.0 22.2L84.0 22.3L86.0 22.4L88.0 22.6L90.0 22.8L92.0 23.0L94.0 23.3L96.0 23.7L98.0 24.0L100.0 24.5L102.0 25.0L104.0 25.6L106.0 26.2L108.0 26.9L110.0 27.8L112.0 28.7L114.0 29.7L116.0 30.9L118.0 32.2L120.0 33.7L122.0 35.4L124.0 37.2L126.0 39.3L128.0 41.5L130.0 44.0L132.0 46.7L134.0 49.6L136.0 52.8L138.0 56.2L140.0 59.8L142.0 63.6L144.0 67.5L146.0 71.6L148.0 75.8L150.0 80.0L152.0 84.2L154.0 88.4L156.0 92.5L158.0 96.4L160.0 100.2L162.0 103.8L164.0 107.2L166.0 110.4L168.0 113.3L170.0 116.0L172.0 118.5L174.0 120.7L176.0 122.8L178.0 124.6L180.0 126.3L182.0 127.8L184.0 129.1L186.0 130.3L188.0 131.3L190.0 132.2L192.0 133.1L194.0 133.8L196.0 134.4L198.0 135.0L200.0 135.5L202.0 136.0L204.0 136.3L206.0 136.7L208.0 137.0L210.0 137.2L212.0 137.4L214.0 137.6L216.0 137.7L218.0 137.8L220.0 137.9L222.0 138.0L224.0 138.0L226.0 138.0L228.0 138.0L230.0 137.9L232.0 137.8L234.0 137.7L236.0 137.6L238.0 137.4L240.0 137.2L242.0 137.0L244.0 136.7L246.0 136.3L248.0 136.0L250.0 135.5L252.0 135.0L254.0 134.4L256.0 133.8L258.0 133.1L260.0 132.2L262.0 131.3L264.0 130.3L266.0 129.1L268.0 127.8L270.0 126.3L272.0 124.6L274.0 122.8L276.0 120.7L278.0 118.5L280.0 116.0L282.0 113.3L284.0 110.4L286.0 107.2L288.0 103.8L290.0 100.2L292.0 96.4L294.0 92.5L296.0 88.4L298.0 84.2L300.0 80.0L302.0 75.8L304.0 71.6L306.0 67.5L308.0 63.6L310.0 59.8L312.0 56.2L314.0 52.8L316.0 49.6L318.0 46.7L320.0 44.0L322.0 41.5L324.0 39.3L326.0 37.2L328.0 35.4L330.0 33.7L332.0 32.2L334.0 30.9L336.0 29.7L338.0 28.7L340.0 27.8L342.0 26.9L344.0 26.2L346.0 25.6L348.0 25.0L350.0 24.5L352.0 24.0L354.0 23.7L356.0 23.3L358.0 23.0L360.0 22.8L362.0 22.6L364.0 22.4L366.0 22.3L368.0 22.2L370.0 22.1L372.0 22.0L374.0 22.0L376.0 22.0L378.0 22.0L380.0 22.1L382.0 22.2L384.0 22.3L386.0 22.4L388.0 22.6L390.0 22.8L392.0 23.0L394.0 23.3L396.0 23.7L398.0 24.0L400.0 24.5L402.0 25.0L404.0 25.6L406.0 26.2L408.0 26.9L410.0 27.8L412.0 28.7L414.0 29.7L416.0 30.9L418.0 32.2L420.0 33.7L422.0 35.4L424.0 37.2L426.0 39.3L428.0 41.5L430.0 44.0L432.0 46.7L434.0 49.6L436.0 52.8L438.0 56.2L440.0 59.8L442.0 63.6L444.0 67.5L446.0 71.6L448.0 75.8L450.0 80.0L452.0 84.2L454.0 88.4L456.0 92.5L458.0 96.4L460.0 100.2L462.0 103.8L464.0 107.2L466.0 110.4L468.0 113.3L470.0 116.0L472.0 118.5L474.0 120.7L476.0 122.8L478.0 124.6L480.0 126.3L482.0 127.8L484.0 129.1L486.0 130.3L488.0 131.3L490.0 132.2L492.0 133.1L494.0 133.8L496.0 134.4L498.0 135.0L500.0 135.5L502.0 136.0L504.0 136.3L506.0 136.7L508.0 137.0L510.0 137.2L512.0 137.4L514.0 137.6L516.0 137.7L518.0 137.8L520.0 137.9L522.0 138.0L524.0 138.0L526.0 138.0L528.0 138.0L530.0 137.9L532.0 137.8L534.0 137.7L536.0 137.6L538.0 137.4L540.0 137.2L542.0 137.0L544.0 136.7L546.0 136.3L548.0 136.0L550.0 135.5L552.0 135.0L554.0 134.4L556.0 133.8L558.0 133.1L560.0 132.2L562.0 131.3L564.0 130.3L566.0 129.1L568.0 127.8L570.0 126.3L572.0 124.6L574.0 122.8L576.0 120.7L578.0 118.5L580.0 116.0L582.0 113.3L584.0 110.4L586.0 107.2L588.0 103.8L590.0 100.2L592.0 96.4L594.0 92.5L596.0 88.4L598.0 84.2L600.0 80.0L602.0 75.8L604.0 71.6L606.0 67.5L608.0 63.6L610.0 59.8L612.0 56.2L614.0 52.8L616.0 49.6L618.0 46.7L620.0 44.0L622.0 41.5L624.0 39.3L626.0 37.2L628.0 35.4L630.0 33.7L632.0 32.2L634.0 30.9L636.0 29.7L638.0 28.7L640.0 27.8L642.0 26.9L644.0 26.2L646.0 25.6L648.0 25.0L650.0 24.5L652.0 24.0L654.0 23.7L656.0 23.3L658.0 23.0L660.0 22.8L662.0 22.6L664.0 22.4L666.0 22.3L668.0 22.2L670.0 22.1L672.0 22.0L674.0 22.0L676.0 22.0L678.0 22.0L680.0 22.1L682.0 22.2L684.0 22.3L686.0 22.4L688.0 22.6L690.0 22.8L692.0 23.0L694.0 23.3L696.0 23.7L698.0 24.0L700.0 24.5L702.0 25.0L704.0 25.6L706.0 26.2L708.0 26.9L710.0 27.8L712.0 28.7L714.0 29.7L716.0 30.9L718.0 32.2L720.0 33.7L722.0 35.4L724.0 37.2L726.0 39.3L728.0 41.5L730.0 44.0L732.0 46.7L734.0 49.6L736.0 52.8L738.0 56.2L740.0 59.8L742.0 63.6L744.0 67.5L746.0 71.6L748.0 75.8L750.0 80.0L752.0 84.2L754.0 88.4L756.0 92.5L758.0 96.4L760.0 100.2L762.0 103.8L764.0 107.2L766.0 110.4L768.0 113.3L770.0 116.0L772.0 118.5L774.0 120.7L776.0 122.8L778.0 124.6L780.0 126.3L782.0 127.8L784.0 129.1L786.0 130.3L788.0 131.3L790.0 132.2L792.0 133.1L794.0 133.8L796.0 134.4L798.0 135.0L800.0 135.5L802.0 136.0L804.0 136.3L806.0 136.7L808.0 137.0L810.0 137.2L812.0 137.4L814.0 137.6L816.0 137.7L818.0 137.8L820.0 137.9L822.0 138.0L824.0 138.0L826.0 138.0L828.0 138.0L830.0 137.9L832.0 137.8L834.0 137.7L836.0 137.6L838.0 137.4L840.0 137.2L842.0 137.0L844.0 136.7L846.0 136.3L848.0 136.0L850.0 135.5L852.0 135.0L854.0 134.4L856.0 133.8L858.0 133.1L860.0 132.2L862.0 131.3L864.0 130.3L866.0 129.1L868.0 127.8L870.0 126.3L872.0 124.6L874.0 122.8L876.0 120.7L878.0 118.5L880.0 116.0L882.0 113.3L884.0 110.4L886.0 107.2L888.0 103.8L890.0 100.2L892.0 96.4L894.0 92.5L896.0 88.4L898.0 84.2L900.0 80.0L902.0 75.8L904.0 71.6L906.0 67.5L908.0 63.6L910.0 59.8L912.0 56.2L914.0 52.8L916.0 49.6L918.0 46.7L920.0 44.0L922.0 41.5L924.0 39.3L926.0 37.2L928.0 35.4L930.0 33.7L932.0 32.2L934.0 30.9L936.0 29.7L938.0 28.7L940.0 27.8L942.0 26.9L944.0 26.2L946.0 25.6L948.0 25.0L950.0 24.5L952.0 24.0L954.0 23.7L956.0 23.3L958.0 23.0L960.0 22.8L962.0 22.6L964.0 22.4L966.0 22.3L968.0 22.2L970.0 22.1L972.0 22.0L974.0 22.0L976.0 22.0L978.0 22.0L980.0 22.1L982.0 22.2L984.0 22.3L986.0 22.4L988.0 22.6L990.0 22.8L992.0 23.0L994.0 23.3L996.0 23.7L998.0 24.0L1000.0 24.5L1002.0 25.0L1004.0 25.6L1006.0 26.2L1008.0 26.9L1010.0 27.8L1012.0 28.7L1014.0 29.7L1016.0 30.9L1018.0 32.2L1020.0 33.7L1022.0 35.4L1024.0 37.2L1026.0 39.3L1028.0 41.5L1030.0 44.0L1032.0 46.7L1034.0 49.6L1036.0 52.8L1038.0 56.2L1040.0 59.8L1042.0 63.6L1044.0 67.5L1046.0 71.6L1048.0 75.8L1050.0 80.0L1052.0 84.2L1054.0 88.4L1056.0 92.5L1058.0 96.4L1060.0 100.2L1062.0 103.8L1064.0 107.2L1066.0 110.4L1068.0 113.3L1070.0 116.0L1072.0 118.5L1074.0 120.7L1076.0 122.8L1078.0 124.6L1080.0 126.3L1082.0 127.8L1084.0 129.1L1086.0 130.3L1088.0 131.3L1090.0 132.2L1092.0 133.1L1094.0 133.8L1096.0 134.4L1098.0 135.0L1100.0 135.5L1102.0 136.0L1104.0 136.3L1106.0 136.7L1108.0 137.0L1110.0 137.2L1112.0 137.4L1114.0 137.6L1116.0 137.7L1118.0 137.8L1120.0 137.9L1122.0 138.0L1124.0 138.0L1126.0 138.0L1128.0 138.0L1130.0 137.9L1132.0 137.8L1134.0 137.7L1136.0 137.6L1138.0 137.4L1140.0 137.2L1142.0 137.0L1144.0 136.7L1146.0 136.3L1148.0 136.0L1150.0 135.5L1152.0 135.0L1154.0 134.4L1156.0 133.8L1158.0 133.1L1160.0 132.2L1162.0 131.3L1164.0 130.3L1166.0 129.1L1168.0 127.8L1170.0 126.3L1172.0 124.6L1174.0 122.8L1176.0 120.7L1178.0 118.5L1180.0 116.0L1182.0 113.3L1184.0 110.4L1186.0 107.2L1188.0 103.8L1190.0 100.2L1192.0 96.4L1194.0 92.5L1196.0 88.4L1198.0 84.2L1200.0 80.0" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div class="hero__copy">
+        <div>
+          <p class="hero__role">Backend developer</p>
+          <p class="hero__pitch">I build the Java and Spring Boot services behind web apps: REST APIs, databases and the glue between them. I studied electronics and communication engineering, so I like knowing how a system works all the way down.</p>
         </div>
-           <img src="./assets/arrow.png" alt="Arrow icon" 
-                class="icon arrow" 
-                onclick="location.href='./#experience'"
-            />
- 
-     </section>
-     <section id="experience">
-        <p class="section_textp1">Explore My</p>
-        <h1 class="title">Experience</h1>
-        <div class="experience-details-container">
-            <div class="about-containers">
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Frontend Development</h2>
-                    <div class="article-container">
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>HTML</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>CSS</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>JavaScript</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>React</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>Tailwind</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>UI</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Backend Development</h2>
-                    <div class="article-container">
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>MySql</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>JAVA</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>Springboot</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img  src="./assets/checkmark.png"    
-                                  alt="experience icon"
-                                  class="icon"
-                            />
-                            <div>
-                                <h3>Git/Github</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
+        <ul class="actions">
+          <li><a class="btn btn--solid" href="mailto:ritiksingh11042001@gmail.com">Email me</a></li>
+          <li><a class="btn" href="https://github.com/Ritik1104">GitHub</a></li>
+          <li><a class="btn" href="https://www.linkedin.com/in/ritik-singh-8750581b8/">LinkedIn</a></li>
+          <li><a class="btn" href="assets/Ritik-Singh-Resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="sections">
+
+      <section class="block" id="work" aria-labelledby="work-title">
+        <h2 class="block__title" id="work-title">Selected work</h2>
+
+        <ul class="projects">
+          <li class="project">
+            <h3>Movies Web</h3>
+            <div class="project__body">
+              <p>A movie catalogue with reviews. A Spring Boot REST API serves the movies and takes new reviews, MongoDB stores them, and a React front end shows titles, trailers and the review form.</p>
+              <ul class="stack"><li>Java</li><li>Spring Boot</li><li>REST API</li><li>MongoDB</li><li>React</li></ul>
+              <a class="link" href="https://github.com/Ritik1104/MoviesWeb">View code on GitHub</a>
             </div>
+          </li>
+
+          <li class="project">
+            <h3>Netflix GPT</h3>
+            <div class="project__body">
+              <p>A streaming-site clone in React. Visitors sign up or log in, browse movies with a trailer playing behind the featured title, and ask a GPT-powered search for suggestions.</p>
+              <ul class="stack"><li>React</li><li>Tailwind CSS</li><li>Firebase</li><li>GPT API</li></ul>
+              <a class="link" href="https://github.com/Ritik1104/Netflix">View code on GitHub</a>
+            </div>
+          </li>
+
+          <li class="project">
+            <h3>Path-following robot</h3>
+            <div class="project__body">
+              <p>A robot prototype that follows a line on its own. A team of six built it, and I worked on the design and the code: two line sensors and a motor driver wired to an Arduino, with the logic written in C++.</p>
+              <ul class="stack"><li>Arduino</li><li>C++</li><li>CAD</li></ul>
+              <figure class="shot framed">
+                <img src="assets/img/robot-wiring.webp" width="1200" height="734" loading="lazy"
+                     alt="Wiring diagram of the robot: an Arduino Uno connected to two line sensors on a breadboard, a motor driver board and two DC motors.">
+              </figure>
+              <a class="link" href="https://github.com/Ritik1104/Simple-path-following-robot">View code and notes on GitHub</a>
+            </div>
+          </li>
+
+          <li class="project">
+            <h3>Enhanced medical humidifier</h3>
+            <div class="project__body">
+              <p>A team project to reverse-engineer a humidifier, work out how it operates and build an improved prototype. I led the four-person team and wrote the software. The prototype ran 5 percent more efficiently.</p>
+              <ul class="stack"><li>Arduino</li><li>CAD</li></ul>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Smaller builds</h3>
+        <ul class="small">
+          <li><a class="link" href="https://github.com/Ritik1104/employee-management-system">Employee management front end</a><span>A React and Tailwind CSS interface with a navbar and an add-employee form.</span></li>
+          <li><a class="link" href="https://github.com/Ritik1104/TIMEPASS">Reaction tester game</a><span>Tests how fast you react. Built with a teammate, and I wrote the HTML.</span></li>
+          <li><a class="link" href="https://github.com/Ritik1104/DummyMusicplayer">Music player interface</a><span>A music player layout in HTML and CSS. Interface only, with no backend.</span></li>
+        </ul>
+      </section>
+
+      <section class="block" id="journey" aria-labelledby="journey-title">
+        <h2 class="block__title" id="journey-title">How I got here</h2>
+        <div class="journey">
+          <div>
+            <p class="lede">I studied electronics and communication engineering, where everything is a signal moving through something. Software is the same idea at a different scale: data moves between a screen, a server and a database, and I like making that path reliable.</p>
+            <p class="aside">The line at the top of this page makes the same trip as you scroll: a smooth analog wave turning into a clean digital one.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <p class="when">2019 to 2023</p>
+              <h3>B.Tech, Electronics and Communication Engineering</h3>
+              <p>KIET Group of Institutions, Ghaziabad. I studied circuits, signals and embedded systems, and learned Java, data structures and databases along the way.</p>
+            </li>
+            <li>
+              <p class="when">Summer 2020</p>
+              <h3>Design and code intern, college department</h3>
+              <p>Built the path-following robot prototype and learned CAD and Arduino programming.</p>
+            </li>
+            <li>
+              <p class="when">2021</p>
+              <h3>Cybersecurity intern, Cisco</h3>
+              <p>Online, May to September. Learned threat identification, prevention and network security, and practised with Packet Tracer.</p>
+            </li>
+            <li>
+              <p class="when">2022 to 2023</p>
+              <h3>DSA intern, Two Waits</h3>
+              <p>Remote, November to April. Worked through data structures and algorithms tasks.</p>
+            </li>
+            <li>
+              <p class="when">Now</p>
+              <h3>Backend developer</h3>
+              <!-- EDIT: add your current company, role and how long you have been doing this. -->
+              <p>Building with Java, Spring Boot and MySQL, and going deeper into Spring Boot.</p>
+            </li>
+          </ol>
         </div>
-        <img   src="./assets/arrow.png" alt="Arrow icon" 
-               class="icon arrow" 
-               onclick="location.href='./#projects'"
-        />
-     </section>
-    </section>
-    <section id="projects">
-       <p class="section_textp1">Browese My Recent</p>
-       <h1 class="title">Projects</h1>
-       <div class="experience-details-container">
-           <div class="about-containers">
-           <div class="details-container color-container">
-                 <div class="article-container">
-                     <img src="./assets/project-1.png" 
-                          alt="Project 1"
-                          class="project-img"
-                       />
-                 </div>   
-                <h2 class="experience-sub-title project-title">Project One</h2>
-                    <div class="btn-container">
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Github
-                         </button>
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Live Demo
-                         </button>
-                    </div>
-            </div>
-           <div class="details-container color-container">
-                 <div class="article-container">
-                     <img src="./assets/project-2.png" 
-                          alt="Project 2"
-                          class="project-img"
-                       />
-                 </div>   
-                <h2 class="experience-sub-title project-title">Project Two</h2>
-                    <div class="btn-container">
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Github
-                         </button>
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Live Demo
-                         </button>
-                    </div>
-            </div>
-           <div class="details-container color-container">
-                 <div class="article-container">
-                     <img src="./assets/project-3.png" 
-                          alt="Project 3"
-                          class="project-img"
-                       />
-                 </div>   
-                <h2 class="experience-sub-title project-title">Project Three</h2>
-                    <div class="btn-container">
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Github
-                         </button>
-                         <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/Ritik1104/Humidifier'">Live Demo
-                         </button>
-                    </div>
-            </div>
+      </section>
+
+      <section class="block" id="skills" aria-labelledby="skills-title">
+        <h2 class="block__title" id="skills-title">Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>Backend</h3>
+            <ul>
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>REST APIs</li>
+              <li>MySQL</li>
+              <li>MongoDB</li>
+              <li>Data structures and algorithms</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Frontend</h3>
+            <ul>
+              <li>HTML and CSS</li>
+              <li>JavaScript</li>
+              <li>React</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul>
+              <li>Git and GitHub</li>
+              <li>IntelliJ IDEA</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Hardware</h3>
+            <ul>
+              <li>Arduino</li>
+              <li>C++</li>
+              <li>CAD</li>
+            </ul>
+          </div>
         </div>
-       </div>
-        <img   src="./assets/arrow.png" alt="Arrow icon" 
-               class="icon arrow" 
-               onclick="location.href='./#contact'"
-        />
-    </section>
-    <section id="contact">
-        <p class="section_textp1">Get in touch</p>
-       <h1 class="title">Contact Me</h1>
-       <div class="contact-info-upper-container">
-           <div class="contact-info-container">
-               <img 
-                 src="./assets/email.png" 
-                 alt="Eail icon"
-                 class="icon contact-icon email-icon"
-                />
-                <p> <a href="mailto:ritiksingh11042001@gmail.com">ritiksingh11042001@gmail.com</a></p>
-           </div>
-           <div class="contact-info-container">
-               <img 
-                 src="./assets/linkedin.png" 
-                 alt="Linkedin icon"
-                 class="icon contact-icon"
-                />
-                <p> <a href="https://www.linkedin.com/in/ritik-singh-8750581b8/">LinkedIn</a></p>
-           </div>
-       </div>
-    </section>
-    <footer>
-        <nav>
-            <div class="nav-links-container">
-                <ul class ="nav-links">
-                    <li> <a href = "#about">About</a></li> 
-                    <li> <a href = "#experience">Experience</a></li> 
-                    <li> <a href = "#projects">Projects</a></li> 
-                    <li> <a href = "#contact">Contacts</a></li> 
-                </ul>
-            </div>
-        </nav>
-        <p>Copyright &#169; 2024 Ritik Singh. All Rights Reserved. </p>
-    </footer>
-    <script src = "script.js"></script> 
+        <p class="note">Certificates: Cisco Introduction to Cybersecurity and Cybersecurity Essentials, and Coursera Introduction to the Internet of Things and Embedded Systems.</p>
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-title">
+        <h2 class="block__title" id="contact-title">Say hello</h2>
+        <div class="contact">
+          <img class="avatar" src="assets/img/ritik-avatar.webp" width="368" height="368" loading="lazy" alt="Portrait of Ritik Singh, smiling, wearing glasses.">
+          <div>
+            <p class="contact__lead">Email is the fastest way to reach me.</p>
+            <a class="email" href="mailto:ritiksingh11042001@gmail.com">ritiksingh11042001@gmail.com</a>
+            <ul class="actions actions--row">
+              <li><a class="btn" href="https://github.com/Ritik1104">GitHub</a></li>
+              <li><a class="btn" href="https://www.linkedin.com/in/ritik-singh-8750581b8/">LinkedIn</a></li>
+              <li><a class="btn" href="assets/Ritik-Singh-Resume.pdf">Resume (PDF)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; <span id="year">2026</span> Ritik Singh. Built with HTML, CSS and a little JavaScript.</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

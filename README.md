@@ -1,15 +1,18 @@
 # Portfolio
 
-Personal portfolio website of Ritik Singh — a static site built with plain HTML, CSS and a little JavaScript.
+Personal portfolio of Ritik Singh, a backend developer. It is a static site: plain HTML, CSS and a little JavaScript, with no build step.
 
 ## Structure
 
 ```
-index.html        page markup
-style.css         main styles
-mediaqueries.css  responsive styles
-script.js         mobile menu toggle
-assets/           images and resume PDF
+index.html   all content and markup
+style.css    design tokens (colours, fonts) and styles, light and dark themes
+script.js    theme toggle, footer year and the scroll-driven hero wave
+assets/
+  fonts/     Big Shoulders Display and Hanken Grotesk (self-hosted, latin subset)
+  img/       photos and the robot wiring diagram (WebP)
+  favicon.svg
+  Ritik-Singh-Resume.pdf
 ```
 
 ## Run locally
@@ -24,9 +27,15 @@ then visit http://localhost:8000.
 
 ## Deploy
 
-No build step is needed. On Netlify, set the publish directory to the repository root.
+No build command. On Netlify, leave the build command empty and set the publish directory to the repository root.
 
-## Notes
+## Editing the content
 
-- The "Resume" button opens `assets/resume-example.pdf` — replace that file with your real resume (keep the same name, or update the link in `index.html`).
-- `assets/about-pic1.jpeg` and `assets/profile-pic2.png` are not used by the page.
+- Text, projects, timeline and skills are all in `index.html`. Search for `EDIT` to find the spot that needs your current role.
+- Colours are the variables at the top of `style.css`. The dark theme is the default, and `[data-theme="light"]` overrides it.
+- The Resume buttons open `assets/Ritik-Singh-Resume.pdf`. Replace that file with a current copy, keeping the same name.
+- Once your own domain is live, add `og:url` and an `og:image` (a full https address) in the `<head>` so links preview well when shared.
+
+## Credits
+
+Fonts are open source: Big Shoulders Display and Hanken Grotesk (SIL Open Font License). Licence files are in `assets/fonts/`.
