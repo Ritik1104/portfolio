@@ -9,8 +9,8 @@ index.html   all content and markup
 style.css    design tokens (colours, fonts) and styles, light and dark themes
 script.js    theme toggle, footer year and the scroll-driven hero wave
 assets/
-  fonts/     Big Shoulders Display and Hanken Grotesk (self-hosted, latin subset)
-  img/       photos and the robot wiring diagram (WebP)
+  fonts/     Geist and Geist Mono (self-hosted, latin subset)
+  img/       the robot wiring diagram (WebP)
   favicon.svg
   Ritik-Singh-Resume.pdf
 ```
@@ -38,4 +38,4 @@ No build command. On Netlify, leave the build command empty and set the publish 
 
 ## Credits
 
-Fonts are open source: Big Shoulders Display and Hanken Grotesk (SIL Open Font License). Licence files are in `assets/fonts/`.
+Fonts are open source: Geist and Geist Mono (SIL Open Font License). Licence files are in `assets/fonts/`.
