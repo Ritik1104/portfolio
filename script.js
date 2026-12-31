@@ -6,7 +6,7 @@
   /* ---------- Theme toggle ---------- */
   var button = document.querySelector(".theme");
   var themeColor = document.querySelector('meta[name="theme-color"]');
-  var barColors = { dark: "#1c1917", light: "#f6f2ed" };
+  var barColors = { dark: "#0b0b0b", light: "#ffffff" };
 
   function applyTheme(theme, save) {
     root.setAttribute("data-theme", theme);
@@ -22,7 +22,7 @@
     }
   }
 
-  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
 
   if (button) {
     button.addEventListener("click", function () {
@@ -68,7 +68,9 @@
     lastTooFar = tooFar;
 
     var calm = reduceMotion.matches;
-    var progress = calm ? 0.55 : Math.min(1, Math.max(0, y / (window.innerHeight * 0.75)));
+    /* The wave sits near the top, so finish the morph by the time it scrolls out of view. */
+    var span = svg.getBoundingClientRect().top + y + 20;
+    var progress = calm ? 0.55 : Math.min(1, Math.max(0, y / Math.max(span, 160)));
     var shift = calm ? 0 : y * 0.004;
     var cycles = window.innerWidth < 700 ? 2.5 : 4;
     path.setAttribute("d", buildPath(progress, shift, cycles));

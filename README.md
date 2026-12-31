@@ -9,7 +9,7 @@ index.html   all content and markup
 style.css    design tokens (colours, fonts) and styles, light and dark themes
 script.js    theme toggle, footer year and the scroll-driven hero wave
 assets/
-  fonts/     Geist and Geist Mono (self-hosted, latin subset)
+  fonts/     Geist Mono (self-hosted, latin subset)
   img/       the robot wiring diagram (WebP)
   favicon.svg
   Ritik-Singh-Resume.pdf
@@ -32,10 +32,10 @@ No build command. On Netlify, leave the build command empty and set the publish 
 ## Editing the content
 
 - Text, projects, timeline and skills are all in `index.html`. Search for `EDIT` to find the spot that needs your current role.
-- Colours are the variables at the top of `style.css`. The dark theme is the default, and `[data-theme="light"]` overrides it.
+- Colours are the variables at the top of `style.css`. The light theme is the default, and `[data-theme="dark"]` overrides it.
 - The Resume buttons open `assets/Ritik-Singh-Resume.pdf`. Replace that file with a current copy, keeping the same name.
 - Once your own domain is live, add `og:url` and an `og:image` (a full https address) in the `<head>` so links preview well when shared.
 
 ## Credits
 
-Fonts are open source: Geist and Geist Mono (SIL Open Font License). Licence files are in `assets/fonts/`.
+The font is open source: Geist Mono (SIL Open Font License). Licence files are in `assets/fonts/`.
