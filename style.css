@@ -1,35 +1,35 @@
 /* ---------- Fonts (self-hosted, latin subset) ---------- */
 @font-face {
-  font-family: "Big Shoulders Display";
-  src: url("assets/fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Hanken Grotesk";
-  src: url("assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-family: "Geist Mono";
+  src: url("assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 /* ---------- Tokens ----------
-   Palette comes from a circuit board: solder-mask green, silkscreen white,
-   gold pads (dark theme) and copper (light theme). */
+   Warm charcoal with one orange accent. Headings, buttons and small
+   labels use Geist Mono; reading text uses Geist. */
 :root {
   color-scheme: dark;
-  --bg: #0d3b2b;
-  --bg-deep: #092b20;
-  --ink: #eaf1e4;
-  --ink-2: rgba(234, 241, 228, 0.76);
-  --line: rgba(234, 241, 228, 0.24);
-  --accent: #e7b24c;
-  --on-accent: #0d3b2b;
-  --trace: rgba(231, 178, 76, 0.55);
+  --bg: #1c1917;
+  --bg-deep: #141210;
+  --ink: #f3eee8;
+  --ink-2: rgba(243, 238, 232, 0.74);
+  --line: rgba(243, 238, 232, 0.2);
+  --accent: #ff7a1a;
+  --on-accent: #1c1917;
+  --trace: rgba(255, 122, 26, 0.5);
 
-  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --gutter: clamp(28px, 6.5vw, 104px);
   --bar-h: 64px;
@@ -37,28 +37,28 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eef3ea;
-  --bg-deep: #dfe8d9;
-  --ink: #0d3b2b;
-  --ink-2: rgba(13, 59, 43, 0.78);
-  --line: rgba(13, 59, 43, 0.26);
-  --accent: #8c5000;
+  --bg: #f6f2ed;
+  --bg-deep: #ebe5dd;
+  --ink: #1c1917;
+  --ink-2: rgba(28, 25, 23, 0.76);
+  --line: rgba(28, 25, 23, 0.24);
+  --accent: #a84200;
   --on-accent: #ffffff;
-  --trace: rgba(140, 80, 0, 0.5);
+  --trace: rgba(168, 66, 0, 0.5);
 }
 
 /* Visitors without JavaScript still follow their system setting. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --bg: #eef3ea;
-    --bg-deep: #dfe8d9;
-    --ink: #0d3b2b;
-    --ink-2: rgba(13, 59, 43, 0.78);
-    --line: rgba(13, 59, 43, 0.26);
-    --accent: #8c5000;
+    --bg: #f6f2ed;
+    --bg-deep: #ebe5dd;
+    --ink: #1c1917;
+    --ink-2: rgba(28, 25, 23, 0.76);
+    --line: rgba(28, 25, 23, 0.24);
+    --accent: #a84200;
     --on-accent: #ffffff;
-    --trace: rgba(140, 80, 0, 0.5);
+    --trace: rgba(168, 66, 0, 0.5);
   }
 }
 
@@ -127,8 +127,8 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 }
 
 .mark {
-  font: 900 1.9rem/1 var(--font-display);
-  letter-spacing: 0.04em;
+  font: 700 1.3rem/1 var(--font-head);
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
@@ -139,7 +139,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 .bar nav a {
   display: inline-block;
   padding: 0.5rem 0;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.95rem;
   text-decoration: none;
   border-bottom: 2px solid transparent;
@@ -164,7 +164,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 :root[data-theme="light"] .theme .theme__moon { display: none; }
 :root[data-theme="light"] .theme .theme__sun { display: block; }
 
-/* ---------- Corner brackets on photos and diagrams ---------- */
+/* ---------- Corner brackets on the diagram ---------- */
 .framed { position: relative; }
 .framed::before,
 .framed::after {
@@ -180,35 +180,22 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: clamp(1.75rem, 4vw, 3.5rem) var(--gutter) 0;
+  padding: clamp(2.5rem, 8vw, 7rem) var(--gutter) 0;
   overflow: hidden;
 }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(250px, 31vw, 470px);
-  gap: 2rem clamp(1.5rem, 4vw, 4rem);
-  align-items: end;
-}
-
 .hero__name {
-  font: 900 clamp(5.75rem, 19.5vw, 18.5rem)/0.9 var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
+  font: 700 clamp(3.4rem, 13.2vw, 15rem)/1 var(--font-head);
+  letter-spacing: -0.06em;
+  word-spacing: -0.3em;
 }
-.hero__name span { display: block; }
-
-.portrait { margin: 10px 10px 0 10px; }
-.portrait img { display: block; width: 100%; }
 
 .wave {
   display: block;
   width: calc(100% + var(--gutter) * 2);
-  margin: clamp(-2.5rem, -3vw, -1rem) calc(var(--gutter) * -1) 0;
-  height: clamp(84px, 11vw, 150px);
+  margin: clamp(1rem, 3vw, 2.5rem) calc(var(--gutter) * -1) 0;
+  height: clamp(90px, 13vw, 190px);
   color: var(--accent);
-  position: relative;
-  z-index: 1;
   pointer-events: none;
 }
 
@@ -221,10 +208,9 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 }
 
 .hero__role {
-  font: 800 clamp(2rem, 4.2vw, 3.4rem)/1 var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
   margin-bottom: 0.9rem;
+  font: 600 clamp(1.15rem, 2.2vw, 1.6rem)/1.2 var(--font-head);
+  letter-spacing: -0.02em;
 }
 .hero__pitch {
   max-width: 54ch;
@@ -248,9 +234,8 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   padding: 0.85rem 1.25rem;
   border: 2px solid var(--accent);
   border-radius: 0;
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.2;
+  font: 600 0.95rem/1.2 var(--font-head);
+  letter-spacing: -0.01em;
   text-align: center;
   text-decoration: none;
   color: var(--ink);
@@ -267,8 +252,8 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 .hero__copy .btn--solid { grid-column: 1 / -1; }
 
 /* ---------- Sections and the trace line ----------
-   A thin copper trace runs down the left margin. Each section title
-   sits on it as a via, like a connection point on a board. */
+   A thin orange trace runs down the left margin. Each section title
+   sits on it as a connection point. */
 .sections { position: relative; }
 .sections::before {
   content: "";
@@ -287,14 +272,14 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 
 .block__title {
   position: relative;
-  margin-bottom: clamp(2rem, 4.5vw, 4rem);
-  font: 900 clamp(3.4rem, 9.5vw, 8.5rem)/0.88 var(--font-display);
-  text-transform: uppercase;
+  margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+  font: 700 clamp(2.5rem, 7.6vw, 6.5rem)/1 var(--font-head);
+  letter-spacing: -0.055em;
 }
 .block__title::before {
   content: "";
   position: absolute;
-  top: 0.34em;
+  top: calc(0.52em - 8px);
   left: calc(var(--gutter) / -2 - 8px);
   width: 16px;
   height: 16px;
@@ -305,13 +290,13 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 
 .subhead {
   margin: clamp(3rem, 6vw, 5rem) 0 1.25rem;
-  font: 800 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-display);
-  text-transform: uppercase;
+  font: 600 clamp(1.3rem, 2.4vw, 1.75rem)/1.1 var(--font-head);
+  letter-spacing: -0.03em;
 }
 
 /* ---------- Links ---------- */
 .link {
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 3px;
@@ -330,8 +315,8 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 .project:last-child { border-bottom: 1px solid var(--line); }
 
 .project h3 {
-  font: 800 clamp(2.4rem, 5.4vw, 4.6rem)/0.92 var(--font-display);
-  text-transform: uppercase;
+  font: 700 clamp(1.7rem, 3.6vw, 3rem)/1.08 var(--font-head);
+  letter-spacing: -0.045em;
 }
 .project__body > p { max-width: 62ch; color: var(--ink-2); }
 .project__body > .link { display: inline-block; margin-top: 0.25rem; }
@@ -347,7 +332,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   display: flex;
   align-items: baseline;
   gap: 0.55rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .stack li::before,
 .skills li::before {
@@ -377,7 +362,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 }
 .lede {
   max-width: 34ch;
-  font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
   line-height: 1.4;
 }
 .aside {
@@ -414,9 +399,7 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   background: var(--accent);
 }
 .when {
-  font: 800 1.5rem/1.1 var(--font-display);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: 600 0.95rem/1.3 var(--font-head);
   color: var(--accent);
 }
 .steps h3 {
@@ -436,8 +419,8 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
   margin-bottom: 1rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--accent);
-  font: 800 clamp(1.8rem, 3vw, 2.3rem)/1 var(--font-display);
-  text-transform: uppercase;
+  font: 700 1.3rem/1.1 var(--font-head);
+  letter-spacing: -0.03em;
 }
 .skills ul { display: grid; gap: 0.5rem; }
 .note {
@@ -447,30 +430,17 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 }
 
 /* ---------- Contact ---------- */
-.contact {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center;
-}
-.avatar {
-  display: block;
-  width: clamp(96px, 14vw, 180px);
-  border-radius: 50%;
-  outline: 4px solid var(--accent);
-  outline-offset: 4px;
-}
 .contact__lead { color: var(--ink-2); margin-bottom: 0.5rem; }
 .email {
   display: block;
   margin-bottom: 1.75rem;
-  font: 800 clamp(1.75rem, 5.6vw, 4.75rem)/1.05 var(--font-display);
-  letter-spacing: 0.005em;
+  font: 700 clamp(0.95rem, 4.6vw, 4.25rem)/1.15 var(--font-head);
+  letter-spacing: -0.05em;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
 }
 .email:hover { color: var(--accent); }
 .actions--row .btn { padding-inline: 1.5rem; }
@@ -500,17 +470,10 @@ section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 @media (max-width: 640px) {
   :root { --bar-h: 60px; }
 
-  .hero__grid { grid-template-columns: minmax(0, 1fr); }
-  .hero__name {
-    font-size: clamp(5.5rem, 36vw, 9rem);
-    line-height: 0.9;
-  }
-  .portrait { max-width: 340px; margin-top: 0.5rem; }
+  .hero__name { font-size: clamp(3.6rem, 29vw, 8rem); }
+  .hero__name span { display: block; }
 
   .bar nav a { font-size: 0.875rem; }
-  .mark { font-size: 1.6rem; }
-
-  .contact { grid-template-columns: minmax(0, 1fr); }
   .actions--row .btn { padding-inline: 1.1rem; }
 }
 

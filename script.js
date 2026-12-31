@@ -6,7 +6,7 @@
   /* ---------- Theme toggle ---------- */
   var button = document.querySelector(".theme");
   var themeColor = document.querySelector('meta[name="theme-color"]');
-  var barColors = { dark: "#0d3b2b", light: "#eef3ea" };
+  var barColors = { dark: "#1c1917", light: "#f6f2ed" };
 
   function applyTheme(theme, save) {
     root.setAttribute("data-theme", theme);
